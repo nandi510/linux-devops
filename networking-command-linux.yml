@@ -1,0 +1,180 @@
+# Linux Networking Troubleshooting Notes (DevOps)
+
+## 1. Check IP Address
+
+ip a
+
+* Verify system has IP
+* Check interface status (UP/DOWN)
+
+---
+
+## 2. Check Network Interface
+
+ip link show
+
+* Ensure interface is UP
+
+---
+
+## 3. Check Routing Table
+
+ip route
+
+* Look for default gateway
+* Example: default via <gateway-ip>
+
+---
+
+## 4. Test Loopback
+
+ping -c 4 127.0.0.1
+
+* Tests local TCP/IP stack
+
+---
+
+## 5. Test Own IP
+
+ping -c 4 <your-ip>
+
+* Confirms NIC is working
+
+---
+
+## 6. Test Gateway Connectivity
+
+ping -c 4 <gateway-ip>
+
+* If fails → network/subnet issue
+
+---
+
+## 7. Test Internet (IP Level)
+
+ping -c 4 8.8.8.8
+
+* If fails → no internet
+
+---
+
+## 8. Test DNS
+
+ping -c 4 google.com
+
+* If fails but IP works → DNS issue
+
+---
+
+## 9. Check DNS Configuration
+
+cat /etc/resolv.conf
+
+* Look for nameserver entries
+
+---
+
+## 10. Check Open Ports / Services
+
+ss -tulnp
+
+* Shows listening ports and services
+
+---
+
+## 11. Check Firewall
+
+Ubuntu:
+ufw status
+
+RHEL/CentOS:
+firewall-cmd --list-all
+
+---
+
+## 12. Test Port Connectivity
+
+telnet <ip> <port>
+OR
+nc -zv <ip> <port>
+
+---
+
+## 13. Trace Network Path
+
+traceroute google.com
+
+* Shows path to destination
+
+---
+
+## 14. DNS Lookup
+
+nslookup google.com
+dig google.com
+
+---
+
+## 15. Check Active Connections
+
+ss -tunap
+
+---
+
+## 16. Test HTTP/Service
+
+curl -I http://google.com
+
+* Used in DevOps debugging
+
+---
+
+## 17. Check Hosts File
+
+cat /etc/hosts
+
+* Local DNS overrides
+
+---
+
+## 18. Restart Network Service
+
+Ubuntu:
+systemctl restart networking
+
+RHEL:
+systemctl restart NetworkManager
+
+---
+
+# Quick Troubleshooting Flow (Interview Use)
+
+ip a
+ip route
+ping 8.8.8.8
+ping google.com
+cat /etc/resolv.conf
+ss -tulnp
+curl google.com
+
+---
+
+# Problem Mapping
+
+No IP → ip a
+No route → ip route
+No internet → ping 8.8.8.8
+DNS issue → resolv.conf
+Service issue → ss, curl
+
+---
+
+# Pro Tips
+
+* Always start from Layer 1 (IP) → Layer 7 (Application)
+* Check firewall before blaming network
+* Use curl for app-level debugging
+* Use ss instead of netstat (modern systems)
+
+---
+
