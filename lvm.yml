@@ -1,0 +1,17 @@
+#### LVM
+command on LVM
+lsblk --- will show the mount path
+df -h --- 
+pvcreate /dev/device name
+pvdisplay
+vgcreate volume_group_name /dev/device_name
+vgdisplay
+lvcreate -L 20G -n /dev/vg-name/lvm-name
+lvdisplay
+===================
+before mount we need to format the file
+
+mkfs.ext4 /dev/vg-name/lvm-name 
+===for mount---
+mount /dev/vg-name/lvm-name /mnt/mount-folder-name (this should create first with mkdir )
+
